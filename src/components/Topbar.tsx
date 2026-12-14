@@ -1,0 +1,4 @@
+import { Bell, ChevronDown, Menu, Search } from "lucide-react";
+export default function Topbar({ onMenu }: { onMenu: () => void }) {
+  return <header className="topbar"><button className="icon-button menu-button" onClick={onMenu}><Menu size={20}/></button><div className="crumb">Workspace <span>/</span> <strong>Overview</strong></div><div className="top-actions"><label className="global-search"><Search size={16}/><input placeholder="Search anything..." /><kbd>⌘ K</kbd></label><button className="icon-button notification"><Bell size={19}/><i/></button><div className="top-user"><div className="avatar avatar-small">AM</div><ChevronDown size={15}/></div></div></header>;
+}

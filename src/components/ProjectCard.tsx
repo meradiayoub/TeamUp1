@@ -1,0 +1,5 @@
+import { ArrowUpRight, MapPin, Users } from "lucide-react";
+import type { Project } from "../types";
+export default function ProjectCard({ project, applied, onApply }: { project: Project; applied: boolean; onApply: () => void }) {
+  return <article className="project-card"><div className="project-card-head"><span className="category-label">{project.category}</span><span className="match-pill">{project.match}% match</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-meta"><span><MapPin size={14}/>{project.location} · {project.mode}</span><span><Users size={14}/>{project.teamSize} members</span></div><div className="tag-row">{project.requiredSkills.slice(0,3).map(s => <span className="tag" key={s}>{s}</span>)}</div><div className="project-card-foot"><span className="stage-label">{project.stage}</span><button className="button button-primary button-small" onClick={onApply}>{applied ? "Applied" : "Apply to join"} <ArrowUpRight size={14}/></button></div></article>;
+}
